@@ -80,7 +80,7 @@
     letter-spacing:.02em;
     transition:background .2s,color .2s;
   }
-  .opening .hero-book:hover{background:#2860e8;color:#fff}
+  .opening .hero-book:hover{}
 
   .opening .continue-link{display:none}
 }
