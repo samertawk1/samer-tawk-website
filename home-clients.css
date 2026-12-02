@@ -32,7 +32,8 @@ html body .clients-who strong{font-weight:700;color:#fff}
 .clients-box.go-next .is-active{animation:box-in-next .8s cubic-bezier(.65,0,.35,1) both}
 .clients-box.go-prev .is-leaving{animation:box-out-prev .8s cubic-bezier(.65,0,.35,1) both}
 .clients-box.go-prev .is-active{animation:box-in-prev .8s cubic-bezier(.65,0,.35,1) both}
-@media(prefers-reduced-motion:reduce){.clients-box .clients-slide{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.clients-box .is-active{animation:clients-fade .4s ease both!important}.clients-box .is-leaving{animation:none!important;visibility:hidden}}
+@keyframes clients-fade{from{opacity:0}to{opacity:1}}
 
 /* ---- Controls: arrows either side of the faces ---- */
 .clients-controls{display:flex;align-items:flex-start;justify-content:center;gap:28px;margin-top:40px}
