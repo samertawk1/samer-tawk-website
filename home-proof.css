@@ -1,0 +1,23 @@
+/* Home: proof strip right after the hero. Design standard: flat white band,
+   small blue tag, greyscale logos scrolling left forever, ~224px tall. */
+.proof-strip{position:relative;z-index:3;background:#fff;min-height:232px;box-sizing:border-box;padding:56px 0 32px;display:flex;align-items:center;text-align:center}
+/* Blue tag centred on the seam with the hero, same as WHAT CLIENTS SAY */
+html body .proof-tag{position:absolute;z-index:3;left:50%;top:0;transform:translate(-50%,-50%);margin:0;background:#2860e8;color:#fff;font-size:clamp(20px,2.22vw,32px);font-weight:500;letter-spacing:.04em;line-height:1;padding:26px clamp(36px,4.5vw,72px);white-space:nowrap;text-transform:uppercase}
+.proof-marquee{display:flex;width:max-content;-webkit-mask-image:linear-gradient(90deg,#0000,#000 8%,#000 92%,#0000);mask-image:linear-gradient(90deg,#0000,#000 8%,#000 92%,#0000);width:100%;overflow:hidden}
+.proof-track{display:flex;align-items:center;gap:72px;margin:0;padding:0 36px;list-style:none;flex:none;animation:proof-scroll 30s linear infinite}
+.proof-track li{flex:none;display:flex;align-items:center;height:64px}
+.proof-track img{display:block;opacity:.75;mix-blend-mode:multiply}
+@keyframes proof-scroll{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+@media(max-width:800px){
+  .proof-strip{min-height:190px;padding:48px 0 24px}
+  html body .proof-tag{font-size:16px;padding:16px 24px}
+  .proof-track{gap:48px;padding:0 24px;animation-duration:21s}
+  .proof-track li{height:52px}
+  .proof-track img{transform:scale(.68);transform-origin:center}
+  .proof-track li{margin:0 -14px}
+}
+@media(prefers-reduced-motion:reduce){
+  .proof-marquee{-webkit-mask-image:none;mask-image:none}
+  .proof-track{animation:none;flex-wrap:wrap;justify-content:center;row-gap:32px;width:100%;flex:1 1 auto}
+  .proof-track[aria-hidden]{display:none}
+}
