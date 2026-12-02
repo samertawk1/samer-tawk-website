@@ -39,7 +39,7 @@ html body .clients-who strong{font-weight:700;color:#fff}
 .clients-controls{display:flex;align-items:flex-start;justify-content:center;gap:28px;margin-top:40px}
 .clients-prev,.clients-next{flex:none;width:52px;height:52px;margin-top:26px;border-radius:50%;border:2px solid #ffffff80;background:none;color:#fff;cursor:pointer;display:grid;place-items:center;transition:background .2s,border-color .2s}
 .clients-prev svg,.clients-next svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-@media(hover:hover){.clients-prev:hover,.clients-next:hover{background:#ed1b2d;border-color:#ed1b2d}}
+@media(hover:hover){.clients-prev:hover,.clients-next:hover{background:#2860e8;border-color:#2860e8}}
 .clients-faces{display:flex;justify-content:center;gap:44px}
 .clients-face{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;color:#fff;cursor:pointer;padding:0 0 18px;opacity:.5;transition:opacity .3s}
 .clients-face img{width:104px;height:104px;border-radius:50%;border:3px solid transparent;transition:border-color .3s,transform .3s}
