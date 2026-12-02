@@ -1,0 +1,167 @@
+/* =====================================================================
+   SITE TYPE SYSTEM — the single source for fonts, sizes and weights.
+   Loaded last on every page. New sections should use these tokens.
+
+   Montserrat only.
+   Weights: 400 body · 500 intro/lead · 600 buttons · 700 headings + bold
+   Headings 700 on a fixed scale 96 / 64 / 48 / 32 / 24 (scaled down on
+   phones). Body 400 24px, line height 1.4. Bold phrases 700, same size as
+   the text around them. Uppercase only for buttons, nav and small labels.
+   ===================================================================== */
+:root{
+  --font:Montserrat,Arial,sans-serif;
+  --t-display:clamp(40px,6.67vw,96px);
+  --t-h2:clamp(36px,4.45vw,64px);
+  --t-h3:clamp(30px,3.33vw,48px);
+  --t-h4:clamp(24px,2.22vw,32px);
+  --t-h5:clamp(20px,1.67vw,24px);
+  --t-pull:clamp(22px,2.22vw,32px);
+  --t-body:clamp(18px,1.67vw,24px);
+  --t-intro:clamp(18px,1.39vw,20px);
+  --t-small:18px;
+  --t-label:clamp(14px,1.11vw,16px);
+  --t-button:clamp(16px,1.39vw,20px);
+}
+
+/* One family everywhere (the decorative signature keeps its script font) */
+html body,html body *:not(svg):not(svg *):not(.beyond-signature):not(.beyond-signature *){font-family:var(--font)!important}
+
+/* ---------- Bold phrases: 700, same size as the surrounding text ---------- */
+html body p strong,html body p b,html body li strong,html body li b{font-weight:700;font-size:inherit;line-height:inherit}
+
+/* ---------- Display headings: 700 · 96px ---------- */
+html body .about-introduction h1,
+html body .speaking-opening-copy h1,
+html body .booking-hero-title h1,
+html body .movement-copy h2,
+html body .mindset-section h2,
+html body .section-heading h2,
+html body .reasons-inner h2,
+html body .beyond-words h2,
+html body .beyond-words .crossed-word,
+html body .beyond-title h2{font-size:var(--t-display);font-weight:700;line-height:1.1;letter-spacing:-.02em}
+@media(min-width:701px){
+  html body .opening h1{font-size:var(--t-display);font-weight:700;line-height:1.05;letter-spacing:-.02em}
+}
+
+/* ---------- Section headings: 700 · 64px ---------- */
+html body .tv-podcasts-inner h2,
+html body .press-contact h2,
+html body .business-content h2{font-size:var(--t-h2);font-weight:700;line-height:1.15;letter-spacing:-.015em}
+
+/* ---------- Sub-section headings: 700 · 48px ---------- */
+html body .coaching-teaser h2,
+html body .speaking-teaser h2,
+html body .closing-content h2,
+html body .booking-page form>h2{font-size:var(--t-h3);font-weight:700;line-height:1.2;letter-spacing:-.01em}
+
+/* ---------- Statements: 700 · 32px ---------- */
+html body .about-introduction .lead,
+html body .story-lead,
+html body .beyond-title p{font-size:var(--t-h4);font-weight:700;line-height:1.35}
+html body .about-introduction .lead strong,
+html body .story-lead strong,
+html body .story-lead strong span{font-size:inherit;font-weight:700;line-height:inherit}
+
+/* ---------- Card titles: 700 · 24px ---------- */
+html body .card-heading h2,
+html body .podcast-copy h3,
+html body .talk-feature h3,
+html body .race-marker strong,
+html body .footer-column h2,
+html body .booking-fields h3{font-size:var(--t-h5);font-weight:700;line-height:1.25}
+
+/* ---------- Pull statements: 400 · 32px ---------- */
+html body .media-copy{font-size:var(--t-pull);font-weight:400;line-height:1.4}
+html body .media-copy strong{font-weight:700}
+html body .media-copy em{font-weight:400}
+
+/* ---------- Lead / hero subheading: 500 · 24px ---------- */
+html body .opening .copy p,
+html body .opening .intro-copy-box p,
+html body .movement-copy p,
+html body .mindset-section p,
+html body .reasons-intro,
+html body .business-intro,
+html body .speaking-kicker,
+html body .speaking-kicker span{font-size:var(--t-body);font-weight:500;line-height:1.4;letter-spacing:normal}
+
+/* ---------- Body text: 400 · 24px · 1.4 ---------- */
+html body .coaching-teaser p,
+html body .speaking-teaser p,
+html body .story-writing p,
+html body .business-content .reveal>p,
+html body .reason p,
+html body .about-introduction .reflection,
+html body .footer-bio{font-size:var(--t-body);font-weight:400;line-height:1.4;letter-spacing:normal}
+
+/* ---------- Supporting text: 400 · 18px ---------- */
+html body .milestone p,
+html body .tedx-caption,
+html body .form-note,
+html body .booking-direct,
+html body .booking-direct a{font-size:var(--t-small);font-weight:400;line-height:1.5}
+html body .footer-bottom{font-size:16px;font-weight:400}
+
+/* ---------- Form ---------- */
+html body .booking-page legend{font-size:20px;font-weight:600}
+html body .booking-page label{font-size:20px;font-weight:400}
+
+/* ---------- Small labels: uppercase · 16px ---------- */
+html body .coaching-divider span,
+html body .speaking-divider span{font-size:var(--t-label);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+html body .speaking-language,
+html body .publishers-label,
+html body .section-heading p,
+html body .podcast-copy p,
+html body .press-contact>p,
+html body .opening .continue-link{font-size:var(--t-label);font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+
+/* ---------- Stat numbers: 600 ---------- */
+html body .card-number{font-weight:600}
+
+/* ---------- Buttons: 600 · 20px · uppercase ---------- */
+html body .coaching-cta,
+html body .speaking-link,
+html body .closing-actions a,
+html body .press-inquiry,
+html body .podcast-copy a,
+html body .opening .hero-book{font-size:var(--t-button);font-weight:600;text-transform:uppercase;letter-spacing:.02em}
+/* Play buttons: 500 · 16–18px · uppercase · 0.5px tracking */
+html body .opening .watch,
+html body .opening .watch b{font-size:16px;font-weight:500;text-transform:uppercase;letter-spacing:.5px}
+html body .watch-mtv{font-size:18px;font-weight:500;text-transform:uppercase;letter-spacing:.5px}
+/* Big feature button */
+html body .tedx-cover strong{font-size:clamp(28px,2.92vw,42px);font-weight:600;text-transform:uppercase}
+/* Form send: 400 · 20px · normal case */
+html body .send-enquiry{font-size:20px;font-weight:400;text-transform:none}
+
+/* ---------- Navigation ---------- */
+html body #nav a,html body #nav button{font-size:16px;font-weight:400}
+html body header .book{font-size:18px;font-weight:500}
+html body .footer-column li a{font-size:20px;font-weight:500}
+@media(max-width:700px){html body #nav a,html body #nav button{font-weight:500}}
+
+/* ---------- Page-specific rules that need extra weight to override ---------- */
+html body .story-writing .story-lead strong,html body .story-writing .story-lead strong span,
+html body .story-lead.story-lead strong,html body .story-lead.story-lead strong span{font-size:inherit;font-weight:700;line-height:inherit}
+html body .media-story .media-copy.media-copy{font-size:var(--t-pull);font-weight:400;line-height:1.4}
+html body .media-story .media-copy.media-copy strong{font-weight:700}
+html body .section-heading.section-heading h2{font-size:var(--t-display)}
+html body .tv-podcasts-inner h2 span,html body .press-contact h2 span{font-size:inherit}
+html body .milestone.milestone p{font-size:var(--t-small);line-height:1.5}
+html body .card-heading.card-heading h2{font-size:var(--t-h5);font-weight:700}
+html body form>h2{font-size:var(--t-h3);font-weight:700;line-height:1.2}
+html body fieldset legend{font-size:20px;font-weight:600}
+html body .story-writing .story-lead{font-size:var(--t-h4);font-weight:700;line-height:1.35}
+html body #media-story .media-copy,html body.press-page #media-story .media-copy{font-size:var(--t-pull);font-weight:400;line-height:1.4;letter-spacing:normal}
+html body #media-story .media-copy strong{font-weight:700}
+html body #enquiry-form h2{font-size:var(--t-h3);font-weight:700;line-height:1.2}
+html body #enquiry-form legend{font-size:20px;font-weight:600}
+@media(max-width:700px){html body #media-story .media-copy,html body.press-page #media-story .media-copy{font-size:20px}}
+
+/* Phone hero: 18px paragraph, laid out like before (short block beside the portrait) */
+@media(max-width:700px){
+  html body .opening .copy,html body .opening .intro-copy-box{max-width:88%}
+  html body .opening .copy p,html body .opening .intro-copy-box p{font-size:18px;line-height:1.4}
+}
