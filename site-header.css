@@ -36,3 +36,6 @@ header{position:sticky;top:0;z-index:50}
 @media(max-width:700px){.watch .play{width:42px;height:42px}}
 
 @media(prefers-reduced-motion:reduce){.menu span{transition:none}}
+
+/* Button hover: brand blue on every page (top bar included) */
+@media(hover:hover){html body header .book:hover{background:#2860e8;color:#fff}}
