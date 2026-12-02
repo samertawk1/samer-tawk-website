@@ -1,0 +1,71 @@
+/* =====================================================================
+   SITE BUTTON SYSTEM — one rule set for every button and link on the site.
+   At rest: black or white. Hover (mouse) or press (touch, .is-pressed):
+   fades to brand blue #2860E8 in 0.4s. Loaded last on every page.
+   ===================================================================== */
+:root{--blue:#2860e8;--fade:.4s ease}
+
+/* ---------- 1. Filled pill buttons ---------- */
+html body header .book,
+html body .opening .hero-book,
+html body .coaching-cta,
+html body .speaking-link,
+html body .cta-button,
+html body .press-inquiry,
+html body .closing-actions a,
+html body .send-enquiry,
+html body .dark-button,
+html body .service-button{transition:background-color var(--fade),color var(--fade),border-color var(--fade)}
+/* buttons that also fade in on scroll keep that motion */
+html body .watch-mtv,html body.has-motion .watch-mtv.reveal{transition:background-color var(--fade),color var(--fade),border-color var(--fade),opacity 1s ease-out,transform 1.2s ease-out}
+
+/* ---------- 2. Outline round buttons (testimonial arrows) ---------- */
+html body .clients-prev,html body .clients-next{transition:background-color var(--fade),border-color var(--fade),color var(--fade)}
+
+/* ---------- 3. Text buttons and links ---------- */
+html body #nav a,
+html body .menu,
+html body .opening .watch,
+html body .opening .continue-link,
+html body .tedx-cover,
+html body .podcast-copy a,
+html body .booking-direct a,
+html body .footer-column a,
+html body .footer-socials a{transition:color var(--fade)}
+html body .booking-direct a{color:#000}
+
+/* ---------- 4. Play icons on video cards ---------- */
+html body .featured-play,html body .tv-youtube-play{transition:background-color var(--fade),border-color var(--fade)}
+html body .tv-youtube-play{background:#000000bf}
+
+/* ---------- Hover (mouse only, so nothing sticks on phones) ---------- */
+@media(hover:hover){
+  html body header .book:hover,html body .opening .hero-book:hover,html body .coaching-cta:hover,html body .speaking-link:hover,
+  html body .cta-button:hover,html body .watch-mtv:hover,html body .press-inquiry:hover,html body .closing-actions a:hover,
+  html body .send-enquiry:hover,html body .dark-button:hover,html body .service-button:hover,
+  html body .clients-prev:hover,html body .clients-next:hover{background-color:var(--blue);border-color:var(--blue);color:#fff}
+  html body #nav a:hover,html body .menu:hover,html body .opening .watch:hover,html body .opening .continue-link:hover,html body .tedx-cover:hover,
+  html body .podcast-copy a:hover,html body .booking-direct a:hover,html body .footer-column a:hover,html body .footer-socials a:hover{color:var(--blue)}
+  html body a.featured-video:hover .featured-play{background-color:var(--blue);border-color:var(--blue)}
+  html body a.tv-podcast-video:hover .tv-youtube-play{background-color:var(--blue)}
+}
+
+/* ---------- Press (touch) ---------- */
+html body header .book.is-pressed,html body .opening .hero-book.is-pressed,html body .coaching-cta.is-pressed,html body .speaking-link.is-pressed,
+html body .cta-button.is-pressed,html body .watch-mtv.is-pressed,html body .press-inquiry.is-pressed,html body .closing-actions a.is-pressed,
+html body .send-enquiry.is-pressed,html body .dark-button.is-pressed,html body .service-button.is-pressed,
+html body .clients-prev.is-pressed,html body .clients-next.is-pressed{background-color:var(--blue);border-color:var(--blue);color:#fff}
+html body #nav a.is-pressed,html body .menu.is-pressed,html body .opening .watch.is-pressed,html body .opening .continue-link.is-pressed,html body .tedx-cover.is-pressed,
+html body .podcast-copy a.is-pressed,html body .booking-direct a.is-pressed,html body .footer-column a.is-pressed,html body .footer-socials a.is-pressed{color:var(--blue)}
+html body a.featured-video.is-pressed .featured-play{background-color:var(--blue);border-color:var(--blue)}
+html body a.tv-podcast-video.is-pressed .tv-youtube-play{background-color:var(--blue)}
+
+/* ---------- No lifts, shadows or growing on hover (design standard) ---------- */
+html body header .book:hover,html body .coaching-cta:hover,html body .speaking-link:hover,html body .dark-button:hover,
+html body .watch-mtv:hover,html body .press-inquiry:hover,html body .closing-actions a:hover{translate:none;transform:none;box-shadow:none}
+html body .opening .watch:hover .play,html body .tedx-cover:hover .round-play{transform:none;box-shadow:none;background:none}
+
+@media(prefers-reduced-motion:reduce){:root{--fade:.01s linear}}
+
+/* Menu links share one spacing so they line up */
+@media(min-width:701px){html body header #nav a{padding:10px 0;border:0;line-height:1.5}}
