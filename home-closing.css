@@ -8,7 +8,7 @@
 .mindset-section p{max-width:960px;width:72%;font-size:clamp(20px,2.05vw,32px);line-height:1.48;margin:0;font-weight:500;letter-spacing:-.015em}
 .site-footer{background:#000;color:#fff;padding:75px 4% 30px}
 .footer-grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(140px,.65fr) minmax(140px,.65fr);gap:7%;max-width:1600px;margin:auto}
-.footer-brand .identity{margin:0 0 40px;font-size:43px;width:135px}
+.footer-brand .identity{margin:0 0 40px}
 .footer-bio{max-width:630px;font-size:clamp(20px,1.9vw,29px);line-height:1.4;margin:0 0 38px}
 .footer-column{padding-top:58px}
 .footer-column h2{font-size:clamp(25px,2.3vw,37px);margin:0 0 25px;letter-spacing:-.02em}
