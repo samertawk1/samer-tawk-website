@@ -33,4 +33,4 @@ html body .cta-button{display:inline-block;background:#fff;color:#000;text-decor
   html body .cta-band p{font-size:18px;margin-bottom:40px}
   html body .cta-button{font-size:18px;padding:16px 32px}
 }
-@media(hover:hover){html body .cta-button:hover{background:#2860e8;color:#fff}}
+.cta-action{display:inline-block}
