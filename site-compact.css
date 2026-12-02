@@ -40,3 +40,13 @@
   html body .read-more{display:inline-block;margin-top:24px;background:#fff;color:#000;border:0;border-radius:40px;padding:14px 32px;font-size:16px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;cursor:pointer;transition:background-color .4s ease,color .4s ease}
   html body .read-more.is-pressed,html body .read-more:active{background:#2860e8;color:#fff}
 }
+
+/* Swipe-row arrows (phones only) */
+.swipe-nav{display:none}
+@media(max-width:800px){
+  html body .swipe-nav{display:flex;justify-content:center;gap:16px;margin:16px 0 0}
+  html body .swipe-prev,html body .swipe-next{width:48px;height:48px;border-radius:50%;border:0;background:#000;color:#fff;display:grid;place-items:center;padding:0;cursor:pointer;transition:background-color .4s ease,color .4s ease}
+  html body .swipe-prev svg,html body .swipe-next svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  html body .swipe-prev.is-pressed,html body .swipe-next.is-pressed,html body .swipe-prev:active,html body .swipe-next:active{background:#2860e8;color:#fff}
+  html body .featured-frame-grid+.swipe-nav{margin-top:8px}
+}
