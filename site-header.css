@@ -1,6 +1,10 @@
 /* Shared header for every page: logo, sticky bar, three-line phone menu.
    Loaded last on each page so it is the single source for these rules. */
 
+/* Header type: Montserrat */
+#nav a,#nav button{font-family:Montserrat,Arial,sans-serif;font-weight:400;font-size:16px}
+header .book,.opening .hero-book{font-family:Montserrat,Arial,sans-serif;font-weight:500;font-size:18px}
+
 /* Header stays at the top while scrolling */
 header{position:sticky;top:0;z-index:50}
 
@@ -21,6 +25,7 @@ header{position:sticky;top:0;z-index:50}
 
 @media(max-width:700px){
   .identity img{height:44px}
+  #nav a,#nav button{font-weight:500;font-size:16px}
   .footer-brand .identity img{height:56px}
   .menu{display:block;margin-left:auto}
 }
