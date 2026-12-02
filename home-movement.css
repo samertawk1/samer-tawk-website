@@ -1,0 +1,44 @@
+/* Home: The Power of Movement.
+   Sits between Personal Coaching and Speaking. The snow photo fades in from the
+   coaching section's pale blue at the top and back into it at the bottom, so the
+   three sections read as one continuous surface. Type matches "The Power of Mindset". */
+.home-movement{position:relative;isolation:isolate;overflow:hidden;background:#eef3f5;color:#050707;min-height:820px;display:flex;align-items:flex-start}
+
+.movement-background{position:absolute;inset:-6% 0;z-index:-2}
+.movement-background img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 60%}
+
+
+/* stronger blends than the default hooks, top and bottom */
+.home-movement:before{height:220px;z-index:-1;background:linear-gradient(#bed6e1,#bed6e1a6 40%,transparent)}
+.home-movement:after{height:200px;z-index:-1;background:linear-gradient(transparent,#bed6e1b3 60%,#bed6e1)}
+
+.movement-copy{width:100%;max-width:1600px;margin:0 auto;padding:150px 4% 120px;display:grid;grid-template-columns:1fr minmax(0,640px);grid-template-areas:"head head" ". text";row-gap:56px}
+.movement-copy h2{grid-area:head;font-size:clamp(46px,6.4vw,110px);font-weight:750;line-height:1.1;letter-spacing:-.045em;margin:0}
+.movement-word{position:relative;display:inline-block;white-space:nowrap}
+.movement-word svg{position:absolute;left:0;bottom:-.2em;width:100%;height:.27em;overflow:visible}
+.movement-word path{fill:none;stroke:#ed1b2d;stroke-width:8;stroke-linecap:round}
+.movement-copy p{grid-area:text;font-size:clamp(21px,1.95vw,30px);line-height:1.5;font-weight:500;letter-spacing:-.015em;margin:0}
+
+@media(max-width:1000px){
+  .home-movement{min-height:700px}
+  .movement-copy{padding:120px 5% 100px;grid-template-columns:1fr minmax(0,520px)}
+}
+
+@media(max-width:700px){
+  .home-movement{min-height:760px}
+  .home-movement{min-height:920px;background:#e7eff2}
+  /* phones: text on the pale top, photo rises in from below the paragraph */
+  .movement-background{inset:auto 0 -2% 0;height:58%;-webkit-mask-image:linear-gradient(transparent,#000 26%);mask-image:linear-gradient(transparent,#000 26%)}
+  .movement-background img{object-position:20% 75%}
+  .movement-copy{display:block;padding:90px 22px 0}
+  .movement-copy h2{font-size:clamp(40px,11vw,56px)}
+  .movement-copy p{font-size:18px;margin-top:44px;max-width:420px}
+  .home-movement:before{height:110px}
+  .home-movement:after{height:90px}
+}
+
+/* gentle reveal, same feel as the Mindset section */
+@media(prefers-reduced-motion:no-preference){
+  .home-dynamics .movement-copy p{animation:movement-in 1.4s .3s both ease-out;animation-timeline:view();animation-range:entry 10% cover 30%}
+}
+@keyframes movement-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
