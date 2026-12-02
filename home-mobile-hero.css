@@ -11,7 +11,7 @@
     height:calc(100svh - 82px);
     min-height:640px;
     max-height:880px;
-    background:#1d6fa5 url('assets/home-hero-bg.webp?v=20261202b') 35% center/cover no-repeat;
+    background:#1d6fa5 url('assets/home-hero-bg.webp?v=20261202c') center/cover no-repeat;
     isolation:isolate;
   }
   .opening .composite{display:none}
