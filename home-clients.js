@@ -1,12 +1,12 @@
-// What clients say: 3D box carousel. Turns every 3 s, pauses while hovered,
-// focused or off-screen; arrows and faces jump directly.
+// What clients say: 3D box carousel. Turns every 3 s; pauses only while the
+// section is off-screen or the tab is hidden. Arrows/faces/swipe restart the 3 s.
 (function(){
   var root=document.querySelector('.clients'); if(!root) return;
   var box=root.querySelector('.clients-box');
   var slides=[].slice.call(root.querySelectorAll('.clients-slide'));
   var faces=[].slice.call(root.querySelectorAll('.clients-face'));
   if(slides.length<2) return;
-  var DELAY=3000, i=0, timer=null, busy=false, hovered=false, visible=true;
+  var DELAY=3000, i=0, timer=null, busy=false, visible=true;
   var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function go(n,dir){
@@ -21,17 +21,14 @@
     busy=!still;
     setTimeout(function(){old.classList.remove('is-leaving');busy=false},still?0:820);
   }
-  function play(){stop(); if(!still&&!hovered&&visible) timer=setInterval(function(){go(i+1,'next')},DELAY)}
+  function play(){stop(); if(visible&&!document.hidden) timer=setInterval(function(){go(i+1,'next')},DELAY)}
   function stop(){clearInterval(timer);timer=null}
   function user(fn){return function(){fn();play()}}
 
   root.querySelector('.clients-next').addEventListener('click',user(function(){go(i+1,'next')}));
   root.querySelector('.clients-prev').addEventListener('click',user(function(){go(i-1,'prev')}));
   faces.forEach(function(f,k){f.addEventListener('click',user(function(){go(k)}))});
-  root.addEventListener('mouseenter',function(){hovered=true;stop()});
-  root.addEventListener('mouseleave',function(){hovered=false;play()});
-  root.addEventListener('focusin',function(){hovered=true;stop()});
-  root.addEventListener('focusout',function(){hovered=false;play()});
+  document.addEventListener('visibilitychange',play);
   // swipe on phones
   var x0=null;
   box.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
