@@ -26,3 +26,14 @@
  const sizeObserver=new ResizeObserver(fit);sizeObserver.observe(header);sizeObserver.observe(title);addEventListener('resize',fit);document.fonts.ready.then(fit);fit();
 })();
 (()=>{const section=document.querySelector('.about-closing');if(!section)return;const slides=[...section.querySelectorAll('.mission-photo')];if(!slides.length)return;let current=0,visible=false;const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible)section.classList.add('route-visible')},{threshold:.15});observer.observe(section);setInterval(()=>{if(!visible||document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches)return;slides[current].classList.remove('active');current=(current+1)%slides.length;slides[current].classList.add('active')},7000)})();
+
+// Phone: standard fade-up reveal (once, 30% in view, 200ms stagger) and the "Read the full story" toggle.
+(()=>{
+ if(document.body.classList.contains('animated')&&'IntersectionObserver' in window){
+  document.body.classList.add('about-motion');
+  const io=new IntersectionObserver(entries=>{entries.filter(e=>e.isIntersecting).forEach((e,i)=>{e.target.style.transitionDelay=i*200+'ms';e.target.classList.add('is-in');io.unobserve(e.target)})},{threshold:.3});
+  document.querySelectorAll('.about-reveal').forEach(el=>io.observe(el));
+ }
+ const toggle=document.querySelector('.story-toggle'),more=document.getElementById('story-more');if(!toggle||!more)return;
+ toggle.addEventListener('click',()=>{const open=more.hidden;more.hidden=!open;toggle.setAttribute('aria-expanded',String(open));toggle.querySelector('.story-toggle-label').textContent=open?'Show less':'Read the full story';toggle.querySelector('.story-toggle-arrow').textContent=open?'↑':'↓';if(!open)toggle.scrollIntoView({block:'nearest',behavior:'smooth'})});
+})();
