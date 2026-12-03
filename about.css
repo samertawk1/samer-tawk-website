@@ -279,9 +279,9 @@
   .olympic-scene { position: absolute; inset: 0; width: auto; max-width: none; height: auto; aspect-ratio: auto; margin: 0; mask-image: none; }
   .olympic-scene>img { object-position: 65% 50%; mask-image: none; }
   .olympic-scene:after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(#000 0%,#000000b8 22%,#0000 48%); }
-  .race-marker { z-index: 2; top: 156px; bottom: auto; left: 0; right: 0; width: max-content; margin: 0 auto; gap: 10px; padding: 10px 16px; border-radius: var(--radius-pill); background: rgba(255,255,255,.25); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: var(--white); text-shadow: none; }
-  .race-marker>span { font-size: 18px; font-weight: var(--weight-bold); }
-  .race-marker strong { font-size: 14px; font-weight: var(--weight-bold); letter-spacing: .08em; text-transform: uppercase; }
+  .race-marker { z-index: 2; top: auto; bottom: 20px; left: auto; right: 20px; width: max-content; margin: 0; gap: 6px; padding: 6px 12px; border-radius: var(--radius-pill); background: rgba(0,0,0,.5); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: var(--white); text-shadow: none; }
+  .race-marker>span { font-size: 14px; font-weight: var(--weight-bold); }
+  .race-marker strong { font-size: 14px; font-weight: var(--weight-semibold); letter-spacing: .04em; text-transform: uppercase; }
 
   /* Media: white texture, short copy, two rows of logos sliding */
   .about-media { min-height: 0; padding: 96px 0; background: #f4f4f4 url('assets/about-texture.webp') center/cover; color: var(--black); text-align: center; }
@@ -324,7 +324,7 @@
   .about-cta .cta-photo { top: 0; background: #000 url('assets/5.webp') no-repeat; background-size: cover; background-position: 68% 50%; }
   .about-cta:before { background: linear-gradient(#0000 25%,#000000d1 58%,#000 100%); }
   .about-cta .cta-inner { padding: 0 20px 64px; }
-  .about-cta-tag { margin: 0; font-size: 14px; font-weight: var(--weight-bold); letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.72); }
+  
   .about-cta h2 { margin: 12px auto 32px; font-size: 40px; }
   .about-cta .cta-button { font-size: 16px; padding: 14px 28px; }
 }
