@@ -82,7 +82,6 @@ html { scroll-behavior: smooth; }
   .opening .watch { gap: 14px; text-align: left; }
   .opening .dark-button { font-size: 12px; padding: 16px 20px; }
   .continue-link { bottom: 18px; font-size: 10px; }
-  header .book,
   .opening .composite { display: none; }
   .opening .hero-cutout { display: block; position: absolute; z-index: 0; width: 104vw; height: auto; max-width: none; left: 38%; bottom: 0; filter: drop-shadow(14px 10px 24px #021a3d66); translate: 0 var(--hero-drift,0px); }
   .opening .content>h1 { position: relative; z-index: 2; }
