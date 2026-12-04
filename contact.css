@@ -72,8 +72,12 @@
   .panel-swap .panel-action { animation: none; }
 }
 
+/* Clicking a tile scrolls here; keep the details clear of the sticky header */
+.panel-side { scroll-margin-top: calc(94px + var(--space-32)); }
+
 /* ---------- Phone ---------- */
 @media (max-width: 800px) {
+  .panel-side { scroll-margin-top: calc(82px + var(--space-24)); }
   .contact-inner { padding: 0 20px; }
   .contact-hero { min-height: 680px; background: #000 url('assets/contact-hero-sm.webp') 66% 0/180% auto no-repeat; }
   .contact-hero:before { background: linear-gradient(#0000 300px, #000 392px); }

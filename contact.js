@@ -23,7 +23,12 @@
   if(animate){panel.classList.remove('panel-swap');void panel.offsetWidth;panel.classList.add('panel-swap');}
  }
  tiles.forEach((t,i)=>{
-  t.addEventListener('click',()=>choose(t.dataset.path,true));
+  t.addEventListener('click',()=>{
+   choose(t.dataset.path,true);
+   // slide down to this topic's contact details
+   const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+   document.querySelector('.panel-side').scrollIntoView({behavior:calm?'auto':'smooth',block:'start'});
+  });
   t.addEventListener('keydown',e=>{const step=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!step)return;e.preventDefault();const next=tiles[(i+step+tiles.length)%tiles.length];next.focus();choose(next.dataset.path,true);});
  });
  // contact.html#coaching (Train with Samer) or #media (Media inquiry) opens that topic
