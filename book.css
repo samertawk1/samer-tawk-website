@@ -1,0 +1,83 @@
+/* book.css — only what is unique to the Book Samer (speaking) page. Loaded after site.css. */
+
+/* ---------- Page and hero ---------- */
+.booking-hero h1 { position: relative; width: auto; white-space: normal; margin: 0; text-shadow: 0 2px 25px #07557a30; }
+.booking-page nav a { color: var(--white); text-decoration: none; font-size: 16px; }
+.booking-page .book { text-decoration: none; color: var(--black); }
+.booking-hero { height: calc(100svh - 94px); min-height: 560px; max-height: 900px; position: relative; overflow: hidden; background: #176296; }
+.booking-hero-photo { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; position: absolute; inset: 0; }
+.booking-hero-title { position: absolute; inset: 39% 3% 0; text-align: center; background: radial-gradient(ellipse at 50% 50%,#0479b055,transparent 55%); }
+.together { width: clamp(230px,29vw,470px); max-height: 250px; margin: 20px auto 0; }
+.booking-hero-title h1 { font-size: var(--t-display); font-weight: var(--weight-bold); line-height: 1.1; letter-spacing: -.02em; }
+header nav a { padding: 0; }
+@media (max-width: 700px) {
+  .booking-hero { height: 640px; min-height: 0; }
+  .booking-hero-photo { object-position: center; }
+  .together { width: 65%; margin-top: 24px; }
+  .booking-page header { height: 82px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .booking-hero-title { animation: booking-arrive 1.8s both ease-out; }
+}
+@media (max-width: 700px) {
+  .booking-hero-title { inset: 48% 12px 0; }
+}
+@keyframes booking-arrive{from{opacity:0;translate:0 20px}to{opacity:1;translate:0 0}}
+
+/* ---------- Booking form ---------- */
+.booking-form-section { color: #080b10; padding: 90px 24px 65px; position: relative; isolation: isolate; scroll-margin-top: 95px; background: #f5f5f5 url('assets/contact-texture.webp') center top/100% 100% no-repeat; }
+.booking-form-section:before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(#ffffffd9,#ffffffe0),url('https://cdn.prod.website-files.com/65f1fca59c75ba8c7c7a0820/66258d7dbdc897aab735b554_contact-bg.webp') center/cover; display: none; }
+#enquiry-form { margin: auto; width: min(650px,100%); }
+#enquiry-form h2 { letter-spacing: -.025em; margin: 0 0 40px; margin-bottom: 32px; font-size: var(--t-h3); font-weight: var(--weight-bold); line-height: 1.2; }
+#enquiry-form fieldset { border: 0; margin: 0; padding: 0; }
+#enquiry-form legend { margin-bottom: 15px; font-size: 20px; font-weight: var(--weight-semibold); }
+.interests { display: grid; gap: 8px; margin-bottom: 28px !important; }
+.interests label,
+.format label { display: flex; align-items: center; line-height: 1.4; font-size: 20px; gap: 9px; }
+#enquiry-form input[type=checkbox],
+#enquiry-form input[type=radio] { accent-color: #285bea; flex-shrink: 0; width: 29px; height: 29px; margin: 0; }
+.booking-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 25px 24px; }
+.booking-fields>label { flex-direction: column; gap: 9px; font-size: 20px; display: block; }
+.booking-fields input:not([type=radio]) { width: 100%; padding: 13px 14px; background: var(--white); color: #101419; font: inherit; min-width: 0; height: 59px; border: 1.5px solid #111; border-radius: 7px; }
+.booking-fields textarea { width: 100%; padding: 13px 14px; background: var(--white); color: #101419; font: inherit; min-width: 0; resize: vertical; min-height: 150px; border: 1.5px solid #111; border-radius: 7px; }
+.booking-fields input { height: 49px; }
+.booking-fields .full { grid-column: 1/-1; }
+.booking-fields h3 { margin: 15px 0 0; font-size: var(--t-h5); font-weight: var(--weight-bold); line-height: 1.25; }
+.format { display: flex; gap: 24px; flex-wrap: wrap; }
+.format legend { float: none; }
+.send-enquiry { display: block; margin: 26px auto 0; border: 0; border-radius: var(--radius-pill); padding: 16px 35px; background: var(--black); color: var(--white); min-width: 130px; font-size: 20px; font-weight: var(--weight-regular); text-transform: none; }
+.form-note { color: #48515b; margin: 25px 0 0; font-size: var(--t-small); font-weight: var(--weight-regular); line-height: 1.5; }
+#form-status { font-size: 15px; line-height: 1.5; text-align: center; }
+.booking-page input:focus-visible,
+.booking-page textarea:focus-visible { outline: 3px solid #267edc; outline-offset: 3px; }
+.defy-section { background: #c4d6de; }
+.defy-section img { display: block; width: 100%; height: auto; }
+.booking-fields>label input,
+.booking-fields>label textarea { display: block; margin-top: 14px; }
+.booking-direct { text-align: center; font-size: var(--t-small); font-weight: var(--weight-regular); line-height: 1.5; }
+.booking-page form>h2 { font-size: var(--t-h3); font-weight: var(--weight-bold); line-height: 1.2; letter-spacing: -.01em; }
+.booking-direct a { font-size: var(--t-small); font-weight: var(--weight-regular); line-height: 1.5; transition: color var(--fade); color: var(--black); }
+.booking-page legend { font-size: 20px; font-weight: var(--weight-semibold); }
+.booking-page label { font-size: 20px; font-weight: var(--weight-regular); }
+form>h2 { font-size: var(--t-h3); font-weight: var(--weight-bold); line-height: 1.2; }
+fieldset legend { font-size: 20px; font-weight: var(--weight-semibold); }
+@media (max-width: 700px) {
+  .booking-form-section { padding: 60px 22px 45px; background-size: auto 100%; }
+  .interests label,
+  .format label { font-size: 16px; }
+  #enquiry-form input[type=checkbox],
+  #enquiry-form input[type=radio] { width: 24px; height: 24px; }
+  .booking-fields { grid-template-columns: 1fr; }
+  .booking-fields>label { font-size: 16px; }
+  .booking-fields input:not([type=radio]) { height: 52px; }
+  .booking-fields .full { grid-column: auto; }
+  .format { gap: 15px; }
+  .defy-section img { object-position: center; min-height: 0; object-fit: contain; }
+}
+.booking-form-section { padding-top: 95px; }
+@media (max-width: 700px) {
+  .booking-form-section { padding-top: 60px; }
+}
+
+/* Tag that says what this page is for: booking Samer as a speaker */
+.booking-tag { display: inline-block; margin: 0 0 16px; padding: 8px 16px; border-radius: var(--radius-pill); background: var(--blue); color: var(--white); font-size: var(--t-label); font-weight: var(--weight-bold); letter-spacing: .04em; }
