@@ -329,9 +329,9 @@ a.press-inquiry:hover,
   .cta-band.js-reveal .cta-step { opacity: 1; transform: none; transition: none; }
 }
 @media (max-width: 800px) {
-  .cta-band { min-height: 960px; align-items: flex-start; text-align: center; }
-  .cta-photo { top: 440px; background-size: cover; background-position: 68% 30%; }
-  .cta-band:before { background: linear-gradient(180deg,#000 440px,#0000 600px),linear-gradient(180deg,#0000 82%,#000 100%); }
+  .cta-band { min-height: 760px; align-items: flex-start; text-align: center; }
+  .cta-photo { top: 200px; background-size: cover; background-position: 68% 30%; }
+  .cta-band:before { background: linear-gradient(180deg,#000 200px,#000000d9 340px,#0000 560px),linear-gradient(180deg,#0000 84%,#000 100%); }
   .cta-inner { padding: 80px 24px; }
   .cta-band h2 { margin-left: auto; margin-right: auto; font-size: clamp(40px,11vw,56px); margin-bottom: 24px; }
   .cta-band p { margin-left: auto; margin-right: auto; font-size: 18px; margin-bottom: 40px; }

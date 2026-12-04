@@ -394,8 +394,8 @@ html { scroll-behavior: smooth; }
   .mindset-section h2 { margin-bottom: 60px; }
   .mindset-word svg { bottom: -19px; height: 23px; }
   .mindset-section p { width: 100%; }
-  .mindset-ski-track { height: 145px; margin-top: 22px; }
-  .mindset-skier { width: 215px; max-width: 58%; }
+  .mindset-ski-track { height: 104px; margin-top: 22px; }
+  .mindset-skier { width: 152px; max-width: 42%; }
   .mindset-actions { padding: 8px 0 18px; }
 }
 @media (prefers-reduced-motion: no-preference) {
