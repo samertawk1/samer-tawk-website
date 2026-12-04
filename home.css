@@ -227,12 +227,12 @@ html { scroll-behavior: smooth; }
   .movement-word svg { bottom: -19px; height: 23px; }
 }
 @media (max-width: 700px) {
-  .home-movement { min-height: 920px; background: #e7eff2; }
-  .movement-background { inset: auto 0 -2% 0; height: 58%; -webkit-mask-image: linear-gradient(transparent,#000 26%); mask-image: linear-gradient(transparent,#000 26%); }
+  .home-movement { min-height: 776px; background: #e7eff2; }
+  .movement-background { inset: auto 0 -2% 0; height: 534px; -webkit-mask-image: linear-gradient(transparent 4%,#000 34%); mask-image: linear-gradient(transparent 4%,#000 34%); }
   .movement-background img { object-position: 20% 75%; }
   .home-movement:after { height: 35px; }
-  .movement-copy { display: block; padding: 90px 22px 0; }
-  .movement-copy p { margin-top: 60px; max-width: none; }
+  .movement-copy { display: block; padding: 64px 22px 0; }
+  .movement-copy p { margin-top: 48px; max-width: none; }
   .movement-background:after { display: none; }
   .movement-copy:after { content: ''; position: absolute; top: -322px; left: -18%; right: 15%; height: 966px; z-index: -1; background: radial-gradient(ellipse at 40% 40%,#06a4dc80,transparent 60%),radial-gradient(ellipse at 60% 50%,#65c6e877,transparent 55%); filter: blur(24px); pointer-events: none; }
   .home-movement:before { height: 35px; }
@@ -394,8 +394,8 @@ html { scroll-behavior: smooth; }
   .mindset-section h2 { margin-bottom: 60px; }
   .mindset-word svg { bottom: -19px; height: 23px; }
   .mindset-section p { width: 100%; }
-  .mindset-ski-track { height: 145px; margin-top: 22px; }
-  .mindset-skier { width: 215px; max-width: 58%; }
+  .mindset-ski-track { height: 104px; margin-top: 22px; }
+  .mindset-skier { width: 152px; max-width: 42%; }
   .mindset-actions { padding: 8px 0 18px; }
 }
 @media (prefers-reduced-motion: no-preference) {

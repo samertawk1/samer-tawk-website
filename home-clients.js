@@ -6,7 +6,7 @@
   var slides=[].slice.call(root.querySelectorAll('.clients-slide'));
   var faces=[].slice.call(root.querySelectorAll('.clients-face'));
   if(slides.length<2) return;
-  var DELAY=3000, i=0, timer=null, busy=false, visible=true;
+  var DELAY=10000, i=0, timer=null, busy=false, visible=true;
   var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function go(n,dir){

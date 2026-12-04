@@ -6,7 +6,7 @@
   var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var arrow=function(d){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(d<0?'M15 4 7 12l8 8':'m9 4 8 8-8 8')+'"/></svg>'};
   document.querySelectorAll('.swipe-row').forEach(function(row){
-    var delay=row.classList.contains('reasons-grid')?5000:3000, timer=null, visible=false, touching=false;
+    var delay=row.classList.contains('reasons-grid')?6000:3000, timer=null, visible=false, touching=false;
     var nav=document.createElement('div'); nav.className='swipe-nav';
     nav.innerHTML='<button class="swipe-prev" type="button" aria-label="Previous">'+arrow(-1)+'</button><button class="swipe-next" type="button" aria-label="Next">'+arrow(1)+'</button>';
     row.insertAdjacentElement('afterend',nav);

@@ -18,7 +18,11 @@
  function render(){
   queued=false;
   const bounds=section.getBoundingClientRect();
-  const progress=Math.max(0,Math.min(1,(innerHeight-bounds.top)/(innerHeight+bounds.height*.2)));
+  const phone=matchMedia('(max-width: 800px)').matches;
+  const lane=track.getBoundingClientRect();
+  const progress=phone
+   ? Math.max(0,Math.min(1,(innerHeight-lane.bottom)/Math.max(1,innerHeight-lane.height-120)))
+   : Math.max(0,Math.min(1,(innerHeight-bounds.top)/(innerHeight+bounds.height*.2)));
   const distance=Math.max(0,track.clientWidth-skier.getBoundingClientRect().width);
   skier.style.setProperty('--ski-x',(reduced.matches?distance:progress*distance).toFixed(2)+'px');
  }
