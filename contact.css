@@ -7,10 +7,10 @@
 .contact-eyebrow { margin: 0 0 var(--space-16); font-size: var(--t-label); font-weight: var(--weight-bold); letter-spacing: .08em; }
 
 /* ---------- Hero ---------- */
-.contact-hero { position: relative; display: flex; align-items: flex-end; min-height: 560px; color: var(--white); background: #000 url('assets/contact-hero.webp') right top/auto 100% no-repeat;
+.contact-hero { position: relative; display: flex; align-items: flex-end; min-height: 720px; color: var(--white); background: #000 url('assets/contact-hero.webp') right top/auto calc(100% - var(--mist) / 3) no-repeat;
   -webkit-mask: linear-gradient(#000 0 0) top/100% calc(100% - var(--mist) + 2px) no-repeat, url('assets/mist-down.webp') bottom/100% var(--mist) no-repeat;
           mask: linear-gradient(#000 0 0) top/100% calc(100% - var(--mist) + 2px) no-repeat, url('assets/mist-down.webp') bottom/100% var(--mist) no-repeat; }
-.contact-hero:before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #000 calc(100% - 960px), #000b calc(100% - 820px), #0000 calc(100% - 620px)), linear-gradient(#0000 50%, #0009); }
+.contact-hero:before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #000 calc(100% - 960px), #000b calc(100% - 820px), #0000 calc(100% - 620px)), linear-gradient(0deg, #000 calc(var(--mist) / 3), #0000 calc(var(--mist) / 3 + 96px)); }
 .contact-hero .contact-inner { padding-top: var(--space-96); padding-bottom: calc(var(--mist) + var(--space-8)); }
 .contact-hero h1 { margin: 0; font-size: var(--t-display); font-weight: var(--weight-bold); line-height: 1.1; letter-spacing: -.02em; }
 .contact-word { position: relative; display: inline-block; white-space: nowrap; }
@@ -75,8 +75,8 @@
 /* ---------- Phone ---------- */
 @media (max-width: 800px) {
   .contact-inner { padding: 0 20px; }
-  .contact-hero { min-height: 600px; background: #000 url('assets/contact-hero-sm.webp') 66% 0/180% auto no-repeat; }
-  .contact-hero:before { background: linear-gradient(#0000 200px, #000 380px); }
+  .contact-hero { min-height: 680px; background: #000 url('assets/contact-hero-sm.webp') 66% 0/180% auto no-repeat; }
+  .contact-hero:before { background: linear-gradient(#0000 300px, #000 392px); }
   .contact-hero .contact-inner { padding-top: var(--space-48); padding-bottom: calc(var(--mist) + var(--space-8)); }
   .contact-lead { font-size: 18px; }
   .contact-paths h2,
