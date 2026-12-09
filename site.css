@@ -61,11 +61,11 @@
    switching them to the standard is audit item 30. */
 
 /* ---------- Fonts ---------- */
-@font-face { font-family: 'Montserrat'; font-style: normal; font-weight: 400; font-display: swap; src: url(assets/contact-montserrat-1.woff2) format('woff2'); }
-@font-face { font-family: 'Montserrat'; font-style: normal; font-weight: 500; font-display: swap; src: url(assets/contact-montserrat-2.woff2) format('woff2'); }
-@font-face { font-family: 'Montserrat'; font-style: normal; font-weight: 600; font-display: swap; src: url(assets/contact-montserrat-3.woff2) format('woff2'); }
-@font-face { font-family: 'Montserrat'; font-style: normal; font-weight: 700; font-display: swap; src: url(assets/contact-montserrat-4.woff2) format('woff2'); }
-@font-face { font-family: 'Montserrat'; font-style: normal; font-weight: 800; font-display: swap; src: url(assets/contact-montserrat-5.woff2) format('woff2'); }
+@font-face { font-family: 'Montserrat'; font-style: normal; font-weight: 400; font-display: swap; src: url(assets/contact-montserrat-1.woff2?v=2) format('woff2'); }
+@font-face { font-family: 'Montserrat'; font-style: normal; font-weight: 500; font-display: swap; src: url(assets/contact-montserrat-2.woff2?v=2) format('woff2'); }
+@font-face { font-family: 'Montserrat'; font-style: normal; font-weight: 600; font-display: swap; src: url(assets/contact-montserrat-3.woff2?v=2) format('woff2'); }
+@font-face { font-family: 'Montserrat'; font-style: normal; font-weight: 700; font-display: swap; src: url(assets/contact-montserrat-4.woff2?v=2) format('woff2'); }
+@font-face { font-family: 'Montserrat'; font-style: normal; font-weight: 800; font-display: swap; src: url(assets/contact-montserrat-5.woff2?v=2) format('woff2'); }
 
 /* ---------- Page base ---------- */
 body { font-family: var(--font); margin: 0; color: var(--white); background: var(--black); }
@@ -364,3 +364,11 @@ a.press-inquiry:hover,
 @media (max-width: 700px) {
   .footer-brand .identity img { height: 56px; }
 }
+
+/* ---------- Loading order ----------
+   While the first screen loads, background photos further down the page wait,
+   so the visible photos get the whole connection. The inline script in each
+   page's <head> removes .wait-bg as soon as the first screen has loaded. */
+html.wait-bg :is(.coaching-terrain,.speaking-terrain,.clients,.cta-photo,.story-cloud,.closing-photos,.about-media,.speaking-reasons,.tedx-section,.press-articles,.press-tv),
+html.wait-bg :is(.coaching-surface,.speaking-surface,.mindset-section,.beyond-section,.about-closing)::before,
+html.wait-bg body:not(.press-page) .media-story::before { background-image: none !important; }
