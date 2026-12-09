@@ -19,7 +19,7 @@
   $('panel-tag').textContent=d[0];$('panel-title').textContent=d[1];$('panel-line').textContent=d[2];
   $('panel-mail').textContent=d[3];$('panel-mail').href='mailto:'+d[3];
   $('panel-book').hidden=key!=='speaking';form.hidden=key==='speaking';
-  $('panel-key').value=SiteForms.keys[d[3]]||'';$('panel-topic').value=d[0];$('panel-subject').value='New '+d[0].toLowerCase()+' message from samertawk.com';
+  $('panel-key').value=SiteForms.keys[d[3]]||'';$('panel-topic').value=d[0];$('panel-subject').value=d[0]+' — new message from samertawk.com';
   if(animate){panel.classList.remove('panel-swap');void panel.offsetWidth;panel.classList.add('panel-swap');}
  }
  tiles.forEach((t,i)=>{
