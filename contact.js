@@ -19,7 +19,7 @@
   $('panel-tag').textContent=d[0];$('panel-title').textContent=d[1];$('panel-line').textContent=d[2];
   $('panel-mail').textContent=d[3];$('panel-mail').href='mailto:'+d[3];
   $('panel-book').hidden=key!=='speaking';form.hidden=key==='speaking';
-  form.action='https://formsubmit.co/'+d[3];$('panel-topic').value=d[0];$('panel-subject').value='New '+d[0].toLowerCase()+' message from samertawk.com';
+  $('panel-key').value=SiteForms.keys[d[3]]||'';$('panel-topic').value=d[0];$('panel-subject').value='New '+d[0].toLowerCase()+' message from samertawk.com';
   if(animate){panel.classList.remove('panel-swap');void panel.offsetWidth;panel.classList.add('panel-swap');}
  }
  tiles.forEach((t,i)=>{
@@ -35,7 +35,7 @@
  const start=location.hash.slice(1);
  if(paths[start]){choose(start,false);}
 
- // Send in the background and stay on the page. Messages go through FormSubmit to the topic's inbox.
+ // Send in the background and stay on the page (Web3Forms, see site-forms.js).
  const status=$('panel-status'),done=$('panel-done'),send=form.querySelector('[type=submit]');
  function current(){return tiles.find(t=>t.getAttribute('aria-selected')==='true')?.dataset.path||'other';}
  function showForm(){done.hidden=true;done.classList.remove('is-in');form.hidden=current()==='speaking';}
@@ -52,14 +52,10 @@
   const inbox=paths[current()][3];
   $('panel-next').value=location.origin+location.pathname+'?sent=1#'+current();
   send.disabled=true;send.textContent='SENDING…';status.textContent='';
-  try{
-   const r=await fetch('https://formsubmit.co/ajax/'+inbox,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(form)))});
-   const j=await r.json().catch(()=>({}));
-   if(r.ok&&String(j.success)==='true'){showDone();}
-   else{console.warn('FormSubmit:',j.message||r.status);status.innerHTML='Your message could not be sent just now. Please email <a href="mailto:'+inbox+'">'+inbox+'</a>.';}
-  }catch(err){
-   // Network or browser blocked the background send: fall back to the normal form post
-   form.submit();return;
-  }finally{send.disabled=false;send.textContent='SEND';}
+  const res=await SiteForms.send(form,inbox);
+  send.disabled=false;send.textContent='SEND';
+  if(res.ok){showDone();return;}
+  console.warn('Form not sent:',res.why);
+  status.innerHTML='Your message could not be sent just now. Please email <a href="mailto:'+inbox+'">'+inbox+'</a>.';
  });
 })();
