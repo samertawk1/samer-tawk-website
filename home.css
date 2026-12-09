@@ -1,7 +1,7 @@
 /* home.css — only what is unique to the Home page (index.html). Loaded after site.css. */
 
 /* ---------- Hero ---------- */
-.opening { height: calc(100svh - 94px); position: relative; overflow: hidden; background: #167fb6 url('assets/home-composite.webp?v=20261202c') left top / 220% auto no-repeat; min-height: 870px; }
+.opening { height: calc(100svh - 94px); position: relative; overflow: hidden; background: #167fb6 url('assets/home-composite.webp?v=20261202c') left top / 220% auto no-repeat; min-height: 870px; background-image: image-set(url('assets/home-composite.avif') type('image/avif'), url('assets/home-composite.webp?v=20261202c') type('image/webp')); }
 .composite { position: absolute; left: 0; top: 95px; width: 100%; height: auto; min-height: 100%; object-fit: cover; object-position: top; mask-image: linear-gradient(transparent,#000 90px); filter: saturate(.78); }
 .opening:after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg,#145d7b30,transparent 70%); }
 .content { position: relative; z-index: 1; padding: 138px 24px 75px; width: 58%; }
@@ -61,7 +61,7 @@ html { scroll-behavior: smooth; }
   .opening .content { width: 65%; }
 }
 @media (max-width: 700px) {
-  .opening { height: calc(100svh - 82px); min-height: 640px; max-height: 880px; background: #1d6fa5 url('assets/home-hero-bg.webp?v=20261202c') center/cover no-repeat; isolation: isolate; }
+  .opening { height: calc(100svh - 82px); min-height: 640px; max-height: 880px; background: #1d6fa5 url('assets/home-hero-bg.webp?v=20261202c') center/cover no-repeat; isolation: isolate; background-image: image-set(url('assets/home-hero-bg.avif') type('image/avif'), url('assets/home-hero-bg.webp?v=20261202c') type('image/webp')); }
   .composite { width: 900px; height: 507px; min-height: 0; left: auto; right: -74px; top: auto; bottom: 0; object-fit: fill; mask-image: linear-gradient(transparent,#000 75px); filter: saturate(.78); }
   .opening:after { z-index: 1; background: linear-gradient(180deg,transparent 48%,#06223f99 72%,#03121fee 92%,#020c16 100%); }
   .content { width: 100%; padding: 60px 22px 0; }
@@ -159,7 +159,7 @@ html { scroll-behavior: smooth; }
 
 /* ---------- Personal coaching band ---------- */
 .home-coaching { position: relative; isolation: isolate; overflow: hidden; background: #bed6e1; color: #081923; scroll-margin-top: 94px; }
-.coaching-terrain { position: absolute; inset: 0 57% 0 0; z-index: -2; background: #1576aa url('assets/home-composite.webp?v=20261202c') left center/auto 180% no-repeat; filter: saturate(.78); }
+.coaching-terrain { position: absolute; inset: 0 57% 0 0; z-index: -2; background: #1576aa url('assets/home-composite.webp?v=20261202c') left center/auto 180% no-repeat; filter: saturate(.78); background-image: image-set(url('assets/home-composite.avif') type('image/avif'), url('assets/home-composite.webp?v=20261202c') type('image/webp')); }
 .home-dynamics .coaching-terrain { background-position: left calc(50% + var(--terrain-drift,0px)); }
 .coaching-surface { position: absolute; inset: 0 0 0 43%; z-index: -1; background: #bed6e1; overflow: hidden; }
 .coaching-surface:before { content: ''; position: absolute; inset: -10%; background: url('assets/17.webp') center/cover; filter: grayscale(1); opacity: .21; mix-blend-mode: multiply; }
@@ -247,7 +247,7 @@ html { scroll-behavior: smooth; }
 
 /* ---------- Speaking band ---------- */
 .speaking-intro { position: relative; isolation: isolate; overflow: hidden; background: #1174a8; min-height: 850px; --entry: 1; scroll-margin-top: 94px; }
-.speaking-terrain { position: absolute; inset: 0 57% 0 0; background: #1576aa url('assets/home-composite.webp?v=20261202c') left center/auto 180% no-repeat; z-index: -2; filter: saturate(.78); }
+.speaking-terrain { position: absolute; inset: 0 57% 0 0; background: #1576aa url('assets/home-composite.webp?v=20261202c') left center/auto 180% no-repeat; z-index: -2; filter: saturate(.78); background-image: image-set(url('assets/home-composite.avif') type('image/avif'), url('assets/home-composite.webp?v=20261202c') type('image/webp')); }
 .speaking-surface { position: absolute; inset: 0 0 0 43%; background: #bed6e1; z-index: -1; overflow: hidden; }
 .speaking-surface:before { content: ''; position: absolute; inset: -10%; background: url('assets/17.webp') center/cover; filter: grayscale(1); opacity: .21; mix-blend-mode: multiply; }
 .speaking-surface:after { content: ''; position: absolute; inset: 0; background: linear-gradient(130deg,#e6f1f680,#d3e6ed33 60%,#a5cbdc50); }
