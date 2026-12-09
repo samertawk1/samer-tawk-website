@@ -1,5 +1,5 @@
 // Sends a site form to Web3Forms in the background (free plan, 250 messages a month).
-// Each inbox has its own access key. Keys are public by design (they only say where to deliver),
+// Each inbox can have its own access key. Keys are public by design (they only say where to deliver),
 // so they can sit in the page. For now all three use one key, delivered to Samer's Gmail;
 // the email subject says which form it came from. Swap in a key per inbox later if wanted.
 window.SiteForms={
