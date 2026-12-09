@@ -19,7 +19,7 @@
   $('panel-tag').textContent=d[0];$('panel-title').textContent=d[1];$('panel-line').textContent=d[2];
   $('panel-mail').textContent=d[3];$('panel-mail').href='mailto:'+d[3];
   $('panel-book').hidden=key!=='speaking';form.hidden=key==='speaking';
-  form.action='https://formsubmit.co/'+d[3];$('panel-topic').value=d[0];$('panel-subject').value='New '+d[0].toLowerCase()+' message from samertawk.com';
+  $('panel-key').value=SiteForms.keys[d[3]]||'';$('panel-topic').value=d[0];$('panel-subject').value='New '+d[0].toLowerCase()+' message from samertawk.com';
   if(animate){panel.classList.remove('panel-swap');void panel.offsetWidth;panel.classList.add('panel-swap');}
  }
  tiles.forEach((t,i)=>{
@@ -35,9 +35,27 @@
  const start=location.hash.slice(1);
  if(paths[start]){choose(start,false);}
 
- form.addEventListener('submit',e=>{
-  if(!form.checkValidity())return;
-  if(location.protocol==='file:'){e.preventDefault();$('panel-status').textContent='Sending is not available in a local preview.';return;}
-  $('panel-status').textContent='Sending…';
+ // Send in the background and stay on the page (Web3Forms, see site-forms.js).
+ const status=$('panel-status'),done=$('panel-done'),send=form.querySelector('[type=submit]');
+ function current(){return tiles.find(t=>t.getAttribute('aria-selected')==='true')?.dataset.path||'other';}
+ function showForm(){done.hidden=true;done.classList.remove('is-in');form.hidden=current()==='speaking';}
+ function showDone(){form.reset();form.hidden=true;done.hidden=false;done.classList.remove('is-in');void done.offsetWidth;done.classList.add('is-in');done.focus({preventScroll:true});}
+ $('panel-again').addEventListener('click',()=>{showForm();form.querySelector('input[name=Name]').focus();});
+ tiles.forEach(t=>t.addEventListener('click',showForm));
+ // Back from the plain (no-script) route: show the thank-you
+ if(new URLSearchParams(location.search).get('sent')){showDone();history.replaceState(null,'',location.pathname+location.hash);}
+
+ form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!form.reportValidity())return;
+  if(location.protocol==='file:'){status.textContent='Sending is not available in a local preview.';return;}
+  const inbox=paths[current()][3];
+  $('panel-next').value=location.origin+location.pathname+'?sent=1#'+current();
+  send.disabled=true;send.textContent='SENDING…';status.textContent='';
+  const res=await SiteForms.send(form,inbox);
+  send.disabled=false;send.textContent='SEND';
+  if(res.ok){showDone();return;}
+  console.warn('Form not sent:',res.why);
+  status.innerHTML='Your message could not be sent just now. Please email <a href="mailto:'+inbox+'">'+inbox+'</a>.';
  });
 })();

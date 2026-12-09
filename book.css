@@ -47,7 +47,19 @@ header nav a { padding: 0; }
 .format legend { float: none; }
 .send-enquiry { display: block; margin: 26px auto 0; border: 0; border-radius: var(--radius-pill); padding: 16px 35px; background: var(--black); color: var(--white); min-width: 130px; font-size: 20px; font-weight: var(--weight-regular); text-transform: none; }
 .form-note { color: #48515b; margin: 25px 0 0; font-size: var(--t-small); font-weight: var(--weight-regular); line-height: 1.5; }
-#form-status { font-size: 15px; line-height: 1.5; text-align: center; }
+#form-status { font-size: 16px; line-height: 1.5; text-align: center; }
+#form-status a { color: var(--black); font-weight: var(--weight-semibold); }
+.send-enquiry[disabled] { cursor: wait; background: var(--blue); color: var(--white); }
+#enquiry-form[hidden],
+.booking-done[hidden] { display: none; }
+.booking-done { max-width: 740px; margin: 0 auto; min-height: 360px; display: grid; align-content: center; justify-items: center; gap: var(--space-24); text-align: center; outline: 0; }
+.booking-done h2 { margin: 0; font-size: var(--t-h3); font-weight: var(--weight-bold); line-height: 1.2; }
+.booking-done p { margin: 0; font-size: 20px; line-height: 1.4; }
+.booking-done.is-in > * { animation: done-in .7s cubic-bezier(.25,.46,.45,.94) both; }
+.booking-done.is-in > :nth-child(2) { animation-delay: .2s; }
+.booking-done.is-in > :nth-child(3) { animation-delay: .4s; }
+@keyframes done-in { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .booking-done.is-in > * { animation: none; } }
 .booking-page input:focus-visible,
 .booking-page textarea:focus-visible { outline: 3px solid #267edc; outline-offset: 3px; }
 .defy-section { background: #c4d6de; }
@@ -78,3 +90,5 @@ fieldset legend { font-size: 20px; font-weight: var(--weight-semibold); }
 @media (max-width: 700px) {
   .booking-form-section { padding-top: 60px; }
 }
+/* Thank-you state is shorter than the form: keep the texture covering the band */
+.booking-form-section:has(.booking-done:not([hidden])) { background-size: cover; }
