@@ -35,9 +35,31 @@
  const start=location.hash.slice(1);
  if(paths[start]){choose(start,false);}
 
- form.addEventListener('submit',e=>{
-  if(!form.checkValidity())return;
-  if(location.protocol==='file:'){e.preventDefault();$('panel-status').textContent='Sending is not available in a local preview.';return;}
-  $('panel-status').textContent='Sending…';
+ // Send in the background and stay on the page. Messages go through FormSubmit to the topic's inbox.
+ const status=$('panel-status'),done=$('panel-done'),send=form.querySelector('[type=submit]');
+ function current(){return tiles.find(t=>t.getAttribute('aria-selected')==='true')?.dataset.path||'other';}
+ function showForm(){done.hidden=true;done.classList.remove('is-in');form.hidden=current()==='speaking';}
+ function showDone(){form.reset();form.hidden=true;done.hidden=false;done.classList.remove('is-in');void done.offsetWidth;done.classList.add('is-in');done.focus({preventScroll:true});}
+ $('panel-again').addEventListener('click',()=>{showForm();form.querySelector('input[name=Name]').focus();});
+ tiles.forEach(t=>t.addEventListener('click',showForm));
+ // Back from the plain (no-script) route: show the thank-you
+ if(new URLSearchParams(location.search).get('sent')){showDone();history.replaceState(null,'',location.pathname+location.hash);}
+
+ form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!form.reportValidity())return;
+  if(location.protocol==='file:'){status.textContent='Sending is not available in a local preview.';return;}
+  const inbox=paths[current()][3];
+  $('panel-next').value=location.origin+location.pathname+'?sent=1#'+current();
+  send.disabled=true;send.textContent='SENDING…';status.textContent='';
+  try{
+   const r=await fetch('https://formsubmit.co/ajax/'+inbox,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(form)))});
+   const j=await r.json().catch(()=>({}));
+   if(r.ok&&String(j.success)==='true'){showDone();}
+   else{console.warn('FormSubmit:',j.message||r.status);status.innerHTML='Your message could not be sent just now. Please email <a href="mailto:'+inbox+'">'+inbox+'</a>.';}
+  }catch(err){
+   // Network or browser blocked the background send: fall back to the normal form post
+   form.submit();return;
+  }finally{send.disabled=false;send.textContent='SEND';}
  });
 })();
