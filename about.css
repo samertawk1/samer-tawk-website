@@ -69,6 +69,8 @@
 .story-layout { max-width: 1400px; margin: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 6%; align-items: start; }
 .story-writing p { margin: 0 0 36px; font-size: var(--t-body); font-weight: var(--weight-regular); line-height: 1.4; letter-spacing: normal; }
 .story-writing .story-lead { letter-spacing: -.025em; margin-bottom: 38px; font-size: var(--t-h4); font-weight: var(--weight-bold); line-height: 1.35; }
+.story-writing .story-key { font-size: var(--t-h4); font-weight: var(--weight-bold); line-height: 1.35; }
+.story-writing p strong { font-weight: var(--weight-bold); }
 .story-lead span { color: #459cff; }
 .recovery-visual { position: sticky; top: 140px; margin-top: 90px; height: 540px; background: none; overflow: visible; }
 .recovery-visual img { width: 100%; height: 100%; object-fit: contain; position: absolute; inset: 0; transition: opacity 1.8s ease; opacity: 0; filter: drop-shadow(0 16px 28px #0005); }
