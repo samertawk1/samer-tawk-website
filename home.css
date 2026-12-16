@@ -439,7 +439,7 @@ mask:url(assets/mist-up.webp) top/100% var(--mist) no-repeat,linear-gradient(#00
 .home-story .hs-inner{position:relative}
 .hs-reveal{opacity:0;transform:translateY(20px);transition:opacity 1s cubic-bezier(.25,.46,.45,.94),transform 1s cubic-bezier(.25,.46,.45,.94)}
 .hs-reveal.is-in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.hs-reveal,.hs-photos img,.hs-ch,.hs-fill{transition:none!important;transform:none!important}.hs-reveal{opacity:1}}
+@media (prefers-reduced-motion:reduce){.hs-reveal,.hs-slide,.hs-fg,.hs-ch,.hs-fill{transition:none!important;transform:none!important}.hs-reveal{opacity:1}}
 .home-coaching{position:relative;z-index:1}
 .home-story{color:#fff;padding-left:24px;padding-right:24px}
 .home-story *{box-sizing:border-box}
@@ -453,10 +453,14 @@ mask:url(assets/mist-up.webp) top/100% var(--mist) no-repeat,linear-gradient(#00
 .hs-intro{margin:0;font-size:18px;line-height:1.5}
 .hs-btn{display:inline-block;background:#fff;color:#000;border-radius:40px;padding:16px 32px;font-size:18px;font-weight:600;letter-spacing:.04em;text-decoration:none;transition:background-color .4s ease,color .4s ease}
 .hs-btn:hover{background:#2860e8;color:#fff}
-.hs-viewer{display:grid;grid-template-columns:320px 1fr;gap:80px;align-items:stretch}
-.hs-photos{position:relative;aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:#111}
-.hs-photos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .9s cubic-bezier(.25,.46,.45,.94),transform 1.3s cubic-bezier(.25,.46,.45,.94)}
-.hs-photos img.is-on{opacity:1;transform:scale(1)}
+.hs-viewer{display:grid;grid-template-columns:360px 1fr;gap:80px;align-items:stretch}
+.hs-photos{position:relative;aspect-ratio:1;border-radius:16px;overflow:hidden;background:#111}
+.hs-slide{position:absolute;inset:0;opacity:0;transition:opacity .9s cubic-bezier(.25,.46,.45,.94)}
+.hs-slide.is-on{opacity:1}
+.hs-slide img{position:absolute;inset:0;width:100%;height:100%}
+.hs-bg{object-fit:cover;filter:blur(24px) brightness(.55);transform:scale(1.2)}
+.hs-fg{object-fit:contain;transform:scale(1.04);transition:transform 1.3s cubic-bezier(.25,.46,.45,.94)}
+.hs-slide.is-on .hs-fg{transform:scale(1)}
 .hs-text{display:flex;flex-direction:column;justify-content:space-between;padding:8px 0 0}
 .hs-top{position:absolute;right:0;top:0;z-index:1}
 .hs-text{position:relative}
